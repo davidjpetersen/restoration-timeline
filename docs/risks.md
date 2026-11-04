@@ -8,4 +8,3 @@
 6. **Proportionality of AI infrastructure.** With a few thousand rows an exact scan would do. HNSW and the queue are cheap insurance, but don't build more than the eval justifies.
 7. **If this becomes course material for students,** content claims would need review as student-facing (contested, numerically specific, jurisdiction/date-specific). Confirm the audience before Phase 3 content goes live.
 8. **Embedding provider and cost** is undecided (see ADR 9).
-

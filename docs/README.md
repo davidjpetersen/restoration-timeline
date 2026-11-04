@@ -8,11 +8,11 @@ This is a planning-only pass, with no application code. The outcome is an agreed
 
 **Decisions already made (from you):**
 
-| Topic | Decision |
-|---|---|
-| Delivery | Installable PWA **SPA** now (Vite + React), keep URLs SSR-friendly for later |
-| Authoring | Solo editor with an in-app admin (draft/published), no review queue in v1 |
-| Offline | Online-only v1; cache the app shell and recent reads only |
+| Topic          | Decision                                                                     |
+| -------------- | ---------------------------------------------------------------------------- |
+| Delivery       | Installable PWA **SPA** now (Vite + React), keep URLs SSR-friendly for later |
+| Authoring      | Solo editor with an in-app admin (draft/published), no review queue in v1    |
+| Offline        | Online-only v1; cache the app shell and recent reads only                    |
 | pgvector scope | Hybrid search + "related items" recommendations. Cited Q&A (RAG) is deferred |
 
 **Targets:** iPad (landscape 1180×820 is the design baseline; portrait and iPad Pro too) and desktop (≥1280). Touch first, pointer and keyboard supported.
