@@ -1,0 +1,73 @@
+/* Design tokens from the Restoration Timeline design canvas (rt.css). Light theme only (D9). */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/playfair-display';
+
+@theme {
+  --color-charcoal: #1c1f24;
+  --color-ivory: #f8f4ea;
+  --color-parchment: #efe6db;
+  --color-taupe: #d6c7b2;
+
+  /* Section accents: each section owns one */
+  --color-timeline: #7b6ff0;
+  --color-timeline-deep: #5e51d6;
+  --color-people: #4b7a5a;
+  --color-places: #3c7ba8;
+  --color-events: #c7963b;
+  --color-conflict: #b85c57;
+
+  --color-surface: #ffffff;
+  --color-surface-alt: #f6f2ea;
+  --color-card: #fbf8f1;
+  --color-line: #e5ddd1;
+  --color-ink: #111418;
+  --color-ink-2: #545b66;
+  --color-ink-3: #666c66;
+  --color-link: #8f5e14;
+
+  --font-serif: 'Playfair Display Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgba(60, 40, 20, 0.05), 0 6px 18px rgba(60, 40, 20, 0.05);
+  --shadow-float: 0 8px 24px rgba(60, 40, 20, 0.12);
+}
+
+/* Hit-area rule (D4): keep the visual size, guarantee a >=44px tap target. */
+@utility hit-44 {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* shadcn semantic tokens mapped to the design palette */
+@theme inline {
+  --color-background: var(--color-ivory);
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-charcoal);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-parchment);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-parchment);
+  --color-muted-foreground: var(--color-ink-2);
+  --color-accent: var(--color-parchment);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-conflict);
+  --color-popover: var(--color-card);
+  --color-popover-foreground: var(--color-ink);
+  --color-card-foreground: var(--color-ink);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-timeline-deep);
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
