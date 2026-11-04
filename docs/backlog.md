@@ -20,6 +20,7 @@ Priority: **P0** = MVP, **P1** = fast follow, **P2** = later/stretch. Size: S â‰
 - DAT-3 P0 M: Import pipeline: CSV/JSON â†’ staging â†’ validated upsert (idempotent, dry-run). Seed from verified data only.
 - DAT-4 P0 S: Media upload (Storage buckets, rights/credit required, alt text required).
 - DAT-5 P1 M: `revisions` audit trail and publish workflow (draft â†’ published).
+- DAT-7 P0 L: Verified seed set of ~100 events covering 1820â€“1846 (D2). Every record sourced and checked before import; scrubber range stays 1780sâ€“1860s.
 - DAT-6 P0 S: Seed fixtures for dev (clearly labeled fake) kept apart from real content.
 
 ### E2 Timeline (Phases 1â€“2)
@@ -34,7 +35,7 @@ Priority: **P0** = MVP, **P1** = fast follow, **P2** = later/stretch. Size: S â‰
 - TL-9 P1 M: Places strip under the timeline.
 - TL-10 P1 L: Deep-dive windows (flag in admin, magnified axis, collapsed quiet-hour bubbles, approximate-range bars, Day/Hour unlock).
 - TL-11 P1 M: "Accounts differ on timing" component backed by `event_time_claims`.
-- TL-12 P0 S: Dynamic sky/hero backdrop per level (procedural CSS, no images).
+- TL-12 P0 S: Dynamic sky/hero backdrop per level, place and season (procedural CSS, no images). This is the v1 hero imagery (D8).
 - TL-13 P0 M: Perf budget and profiling on a real iPad: 60fps pan, <100ms window commit, LCP <2.5s.
 
 ### E3 Event pages (Phase 1)
@@ -56,15 +57,19 @@ Priority: **P0** = MVP, **P1** = fast follow, **P2** = later/stretch. Size: S â‰
 - PL-4 P1 M: Map follows the timeline window (places relevant to the selected period).
 - PL-5 P1 M: Map layers panel. `design`.
 
+### E5b Themes (Phase 2, D3)
+- THM-1 P0 M: Themes index page (list of themes with counts).
+- THM-2 P0 M: Theme page = timeline filtered to the theme, plus linked people and sources.
+
 ### E6 Sources & Evidence (Phase 3)
 - SR-1 P0 M: Source library (filters, types, list/detail).
 - SR-2 P0 M: Source detail (metadata, author profile, responses and related works).
 - SR-3 P0 L: Claims and passages with rights flags and excerpt limits.
 - SR-4 P0 L: Assessment model: questions, method versions, claim assessments, derived tentative/not-assessed states.
-- SR-5 P0 L: Stance matrix (SVG scatter, quadrants, source chips, focus/selection, selected-claim panel).
+- SR-5 P0 L: Stance matrix (SVG scatter, neutral symmetric quadrant labels, source chips, focus/selection, selected-claim panel). 44px hit areas on dots.
 - SR-6 P1 L: Editor assessment UI (create assessment, attach passages, draft/final).
 - SR-7 P1 M: Citation links from events/claims to passages.
-- SR-8 P1 S: **Product review of quadrant labels** ("Hagiography", "Polemic") and the "stance, not quality" framing before publishing. See Risks.
+- SR-8 P0 S: Finalize neutral, symmetric quadrant labels by position and evidence (e.g. "Sympathetic, thinly evidenced"); drop "Hagiography"/"Polemic" (D1). Keep the "stance, not quality" framing and a methodology note before publishing.
 
 ### E7 Search & Recommendations (Phases 1, 4)
 - SE-1 P0 M: Keyword search (FTS + trigram) with the Command palette and a full Search page. `design`.
@@ -89,6 +94,11 @@ Priority: **P0** = MVP, **P1** = fast follow, **P2** = later/stretch. Size: S â‰
 - AD-4 P1 M: Deep-dive window editor. P1 M: stance-assessment editor (SR-6).
 - AD-5 P1 S: Media rights/credit review list.
 
+### E12 Responsive design (Phase 0â€“2, D5)
+- RD-1 P0 M: `design` Portrait iPad layouts: icon-rail sidebar, detail panel as bottom sheet.
+- RD-2 P0 M: `design` Wide-desktop layouts: timeline stretches, detail panel docked.
+- RD-3 P0 S: Breakpoint and layout-mode rules (dock / sheet / rail) in the app shell.
+
 ### E10 Quality, a11y, performance (continuous)
 - QA-1 P0: Playwright WebKit iPad flows (open timeline, zoom, select event, open person).
 - QA-2 P0: pgTAP RLS tests (anon, reader, editor, other-user isolation).
@@ -98,7 +108,7 @@ Priority: **P0** = MVP, **P1** = fast follow, **P2** = later/stretch. Size: S â‰
 - QA-6 P1: Sentry, uptime check, backup/restore drill.
 
 ### E11 Stretch
-- BN-1 P2: Procedural banner per level/place/season (no AI), the always-available fallback.
+- BN-1 P0: Procedural banner per level/place/season (no AI). Delivered by TL-12 (D8).
 - BN-2 P2: Curated archival banner selection from `media_assets`.
 - BN-3 P2 L: Scene-key cache and generated banners (Edge Function, moderation, review queue, kill switch), per the spec board.
 - OF-1 P2 L: Offline era downloads (IndexedDB/SQLite-wasm + sync).

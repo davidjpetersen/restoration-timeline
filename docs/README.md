@@ -26,5 +26,6 @@ This is a planning-only pass, with no application code. The outcome is an agreed
 - [data-model.md](data-model.md)
 - [backlog.md](backlog.md)
 - [roadmap.md](roadmap.md)
+- [design-decisions.md](design-decisions.md)
 - [risks.md](risks.md)
 - [adr/](adr/): one stub per key decision
