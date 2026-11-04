@@ -1,0 +1,51 @@
+/* Hero band: sky and hills, procedural CSS only (D8). Variants set three sky stops. */
+.hero {
+  --ht: #34313a;
+  --hm: #6d5b57;
+  --hl: #d4aa76;
+  position: relative;
+  height: 172px;
+  flex: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 70%, rgba(255, 222, 160, 0.7) 0, rgba(255, 222, 160, 0) 130px),
+    linear-gradient(180deg, var(--ht) 0%, var(--hm) 45%, var(--hl) 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 78px;
+  opacity: 0.8;
+  background:
+    radial-gradient(ellipse 340px 50px at 10% 100%, #3a4430 96%, transparent 100%),
+    radial-gradient(ellipse 430px 42px at 52% 100%, #4a5638 96%, transparent 100%),
+    radial-gradient(ellipse 300px 54px at 94% 100%, #33402f 96%, transparent 100%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 31, 36, 0.25) 0%,
+    rgba(28, 31, 36, 0) 30%,
+    rgba(248, 244, 234, 0) 58%,
+    #f8f4ea 100%
+  );
+}
+.hero[data-variant='people'] {
+  --ht: #3b3341;
+  --hm: #7a5f63;
+  --hl: #d9a778;
+}
+.hero[data-variant='event'] {
+  --ht: #2f3a35;
+  --hm: #6b6048;
+  --hl: #cfa468;
+}
+.hero[data-variant='sources'] {
+  --ht: #3a3026;
+  --hm: #7a5f43;
+  --hl: #d2a86a;
+}
