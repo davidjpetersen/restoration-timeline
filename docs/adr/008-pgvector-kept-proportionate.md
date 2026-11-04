@@ -1,6 +1,6 @@
 # ADR 008: pgvector kept proportionate
 
-Status: Proposed
+Status: Accepted (M0)
 
 ## Decision
 
@@ -8,4 +8,4 @@ Status: Proposed
 
 ## Consequences
 
-To be completed before Phase 1.
+Decided in design review and M0 planning. See `docs/architecture.md` for context.

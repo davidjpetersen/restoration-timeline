@@ -8,4 +8,4 @@ Status: Proposed
 
 ## Consequences
 
-To be completed before Phase 1.
+Open until the Phase 4 spike (SE-6) compares models on a labelled eval set.
