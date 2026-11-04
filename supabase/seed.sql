@@ -1,0 +1,3 @@
+-- Dev seed. Intentionally empty in M0: there is no real content yet, and fake users are not seeded.
+-- To make yourself an editor locally, sign in once with a magic link (email appears in Inbucket at
+-- http://127.0.0.1:54324), then run: pnpm db:promote you@example.com

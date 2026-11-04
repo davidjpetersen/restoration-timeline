@@ -8,6 +8,8 @@ import {
 } from '@tanstack/react-router'
 import { Sidebar } from '@/components/shell/sidebar'
 import { PageFrame, PlaceholderCard, type HeroVariant } from '@/components/shell/page-frame'
+import { RequireEditor } from '@/auth/require-editor'
+import { SignInPage } from '@/auth/sign-in-page'
 import { timelineSearchSchema } from '@/lib/timeline-search'
 
 function AppShell() {
@@ -157,7 +159,33 @@ const placeholderRoutes = placeholders.map((p) =>
   }),
 )
 
-const routeTree = rootRoute.addChildren([indexRoute, timelineRoute, ...placeholderRoutes])
+const signInRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/sign-in',
+  component: SignInPage,
+})
+
+const adminRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/admin',
+  component: () => (
+    <RequireEditor>
+      <PageFrame title="Editor" subtitle="Draft and publish content">
+        <PlaceholderCard milestone="M1">
+          The editor area (entity CRUD, publish workflow) ships in M1.
+        </PlaceholderCard>
+      </PageFrame>
+    </RequireEditor>
+  ),
+})
+
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  timelineRoute,
+  signInRoute,
+  adminRoute,
+  ...placeholderRoutes,
+])
 
 export function createAppRouter(history?: RouterHistory) {
   return createRouter({ routeTree, ...(history ? { history } : {}) })

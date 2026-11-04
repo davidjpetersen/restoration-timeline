@@ -3,10 +3,15 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryHistory, RouterProvider } from '@tanstack/react-router'
 import { expect, test } from 'vitest'
 import { createAppRouter } from '@/app/router'
+import { AuthProvider } from '@/auth/auth-provider'
 
 function renderAt(url: string) {
   const router = createAppRouter(createMemoryHistory({ initialEntries: [url] }))
-  render(<RouterProvider router={router} />)
+  render(
+    <AuthProvider client={null}>
+      <RouterProvider router={router} />
+    </AuthProvider>,
+  )
   return router
 }
 
