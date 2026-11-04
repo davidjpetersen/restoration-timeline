@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 export type HeroVariant = 'default' | 'people' | 'event' | 'sources'
 
@@ -46,6 +46,10 @@ export function PageFrame({
               </TabsTrigger>
             ))}
           </TabsList>
+          {/* Panels exist so each tab's aria-controls resolves; page content renders below the bar. */}
+          {tabs.map((t) => (
+            <TabsContent key={t} value={t} />
+          ))}
         </Tabs>
       ) : null}
       <div className="min-h-0 flex-1 overflow-auto px-6 pt-3.5 pb-4">{children}</div>
